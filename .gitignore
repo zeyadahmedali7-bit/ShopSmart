@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# Third-party research paper (not ours to redistribute)
+Smart_Product_Recommendations_in_Web_E-Commerce_Le*.pdf

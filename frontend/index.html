@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSmart — AI Grocery Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Loading Screen ── -->
+  <div id="loading-screen">
+    <div class="loading-card">
+      <div class="loading-icon">🛒</div>
+      <h1 class="loading-title">ShopSmart</h1>
+      <p class="loading-desc">Running Market Basket Analysis…</p>
+      <div class="loading-bar"><div class="loading-fill"></div></div>
+      <p class="loading-sub">Apriori algorithm warming up · please wait</p>
+    </div>
+  </div>
+
+  <!-- ── App Shell ── -->
+  <div id="app" class="hidden">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo" data-action="go-home">
+          <span>🛒</span>
+          <div>
+            <div class="logo-name">ShopSmart</div>
+            <div class="logo-sub">AI-Powered Grocery</div>
+          </div>
+        </div>
+
+        <div class="search-wrap" id="search-wrap">
+          <span class="search-icon-left">🔍</span>
+          <input id="global-search" type="text" placeholder="Search products…" autocomplete="off" />
+        </div>
+
+        <button class="cart-btn" data-action="go-cart">
+          🛒 Cart <span class="cart-badge" id="cart-badge">0</span>
+          <span class="header-cart-total" id="header-total"></span>
+        </button>
+        <button class="analytics-btn" data-action="go-analytics" title="Analytics Dashboard">📊</button>
+      </div>
+    </header>
+
+    <!-- Sunday Banner -->
+    <div id="sunday-banner" class="sunday-banner hidden"></div>
+    <!-- Peak Hour Bar -->
+    <div id="peak-hour-bar" class="peak-bar hidden"></div>
+
+    <!-- Body: sidebar + main -->
+    <div class="body-wrap">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title">🏷️ Departments</div>
+        <div id="dept-list"></div>
+      </aside>
+
+      <main class="main">
+        <div id="page-home"      class="page active"></div>
+        <div id="page-product"   class="page"></div>
+        <div id="page-cart"      class="page"></div>
+        <div id="page-checkout"  class="page"></div>
+        <div id="page-analytics" class="page"></div>
+      </main>
+
+      <!-- Recommendation Sidebar -->
+      <aside class="rec-sidebar hidden" id="rec-sidebar">
+        <div class="rec-sidebar-title">✨ Recommended For You</div>
+        <div class="rec-sidebar-loading">Loading…</div>
+      </aside>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Smart Popup -->
+  <div id="smart-popup" class="hidden"></div>
+
+  <!-- AI Chatbot -->
+  <button class="chat-fab" id="chat-fab" title="Smart Shopping Assistant">🤖</button>
+  <div class="chat-window hidden" id="chat-window">
+    <div class="chat-header">
+      <span>🤖 Smart Shopping Assistant</span>
+      <button class="chat-close" id="chat-close">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg chat-msg-bot">
+        <div class="chat-msg-text">Hi! I'm your smart shopping assistant. Ask me about any grocery items and I'll find the perfect combinations!</div>
+        <div class="chat-suggestions">
+          <button class="chat-suggestion-btn" data-action="chat-suggest" data-msg="I want ingredients for pasta">🍝 Pasta ingredients</button>
+          <button class="chat-suggestion-btn" data-action="chat-suggest" data-msg="Fresh vegetables please">🥗 Fresh vegetables</button>
+          <button class="chat-suggestion-btn" data-action="chat-suggest" data-msg="What's good for breakfast?">🌅 Breakfast ideas</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chat-input" placeholder="Ask me anything…" autocomplete="off" />
+      <button class="btn btn-primary chat-send" id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
