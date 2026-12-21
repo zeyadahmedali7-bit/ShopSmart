@@ -1,4 +1,4 @@
-# ShopSmart — E-Commerce Recommendation Engine
+# 🛍️ ShopSmart: E-Commerce Recommendation Engine
 
 A grocery recommendation system powered by **Market Basket Analysis (Apriori Algorithm)** applied to the Instacart dataset. The project includes a FastAPI backend, a vanilla JS/HTML frontend, and a Streamlit alternative UI. A Jupyter notebook (`final.ipynb`) documents the full data mining workflow.
 
